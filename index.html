@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giulia Soares Martins | Marketing, Direção de Arte & Fotografia</title>
+    <title>Giulia Soares Martins | Marketing, Fotografia &amp; Direção de Arte</title>
     <style>
         /* Reset e Variáveis */
         :root {
@@ -185,6 +185,38 @@
             height: 100%;
             object-fit: cover;
             transition: transform 0.5s ease;
+        }
+
+        .art-image-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .site-preview {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1c1c1c 0%, #8c5a3c 100%);
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .site-preview strong {
+            font-family: 'Georgia', serif;
+            font-size: 1.8rem;
+            font-weight: normal;
+        }
+
+        .site-preview span {
+            margin-top: 0.8rem;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
         }
 
         .art-card:hover .art-image-wrapper img {
@@ -432,7 +464,41 @@
         .modal-content img {
             width: 100%;
             height: 500px;
-            object-fit: cover;
+            object-fit: contain;
+            background-color: #eae8e1;
+        }
+
+        .modal-content.video-modal {
+            grid-template-columns: 1fr;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content.video-modal .modal-details {
+            padding-bottom: 1.5rem;
+        }
+
+        .modal-project-text {
+            max-height: 320px;
+            overflow-y: auto;
+            margin-bottom: 1.5rem;
+            color: var(--muted-color);
+        }
+
+        .modal-project-text h3 {
+            color: var(--text-color);
+            font-size: 1rem;
+            margin: 1.2rem 0 0.4rem;
+        }
+
+        .modal-project-text p {
+            margin-bottom: 0.7rem;
+        }
+
+        .modal-content video {
+            width: 100%;
+            max-height: 520px;
+            background: #000;
         }
 
         .modal-details {
@@ -449,6 +515,29 @@
             font-size: 2rem;
             cursor: pointer;
             color: var(--text-color);
+        }
+
+        .modal-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .modal-navigation button {
+            background: var(--text-color);
+            color: #fff;
+            border: 1px solid var(--text-color);
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            font-size: 1.3rem;
+        }
+
+        .modal-counter {
+            color: var(--muted-color);
+            font-size: 0.85rem;
         }
 
         /* Responsividade */
@@ -487,9 +576,9 @@
     </header>
 
     <section class="hero">
-        <span class="hero-kicker">Marketing Estratégico • Direção de Arte • Fotografia Autoral</span>
-        <h1>Estratégia orientada a dados com olhar estético</h1>
-        <p>Unindo comunicação B2B, design de interfaces e pesquisa visual em fotografia e fotolivros.</p>
+        <span class="hero-kicker">Marketing Estratégico • Fotografia Autoral • Direção de Arte</span>
+        <h1>Comunicação pensada no detalhe e na forma</h1>
+        <p>Unindo comunicação B2B, design de interfaces e pesquisa visual em fotografia, audiovisual e fotolivros.</p>
     </section>
 
     <section id="sobre" class="about">
@@ -521,9 +610,8 @@
 
         <div class="about-text">
             <h2>Resumo Profissional</h2>
-            <p>Profissional de Marketing e Comunicação Visual com pós-graduação (MBA) pela <strong>USP/ESALQ</strong> e base estética oriunda da Fotografia e Artes Visuais (<strong>Unicamp</strong>).</p>
-            <p>Experiência na estruturação de estratégias de Marketing de Conteúdo B2B, Geração de Leads, UI/Design Digital e Análise de Métricas, com vivência em setor altamente especializado e regulado (P&amp;D).</p>
-            <p>Perfil híbrido que une pensamento analítico orientado a dados, domínio de ferramentas de inteligência artificial generativa e direção de arte.</p>
+            <p>Profissional de Marketing com MBA pela USP/ESALQ e graduação em Música pela Unicamp, com vivência em fotografia e artes visuais, incluindo disciplinas de arte fotográfica, animação, trilha sonora e canção no cinema.</p>
+            <p>Experiência em Marketing de Conteúdo B2B, Geração de Leads, UI/Design Digital e Análise de Métricas em ambiente especializado e regulado (P&amp;D), aliando leitura de dados, direção de arte e inteligência artificial generativa.</p>
         </div>
     </section>
 
@@ -572,36 +660,53 @@
         </div>
 
         <div class="gallery">
-            <!-- Projeto 1 -->
-            <div class="art-card" data-category="fotografia" onclick="openModal('Texturas Orgânicas & Macro', 'Fotografia Autoral • Série Fine Art', 'Exploração visual sobre luz natural, formas mínimas e detalhes botânicos em macrofotografia.', 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80')">
+            <!-- Projeto Corplanta -->
+            <div class="art-card" data-category="fotografia editorial" onclick="openModal('Projeto Corplanta', 'Fotografia Autoral • Direção de Arte • Projeto Editorial', 'Fotolivro Corplanta', ['public/fotolivro corplanta (corpo).jpg', 'public/fotolivro corplanta (planta).jpg', 'public/natureba (1).JPG', 'public/natureba (2).JPG', 'public/natureba (3).JPG', 'public/natureba (4).JPG', 'public/natureba (5).JPG', 'public/natureba (6).JPG', 'public/natureba (7).JPG', 'public/natureba (8).JPG', 'public/natureba (9).JPG', 'public/partes corpo  (1).JPG', 'public/partes corpo  (2).JPG', 'public/partes corpo  (3).jpg', 'public/partes corpo  (4).jpg', 'public/partes corpo  (5).JPG', 'public/partes corpo  (6).JPG', 'public/partes corpo  (7).JPG', 'public/partes corpo  (8).jpg', 'public/partes corpo  (9).JPG', 'public/partes corpo  (10).JPG'])">
                 <div class="art-image-wrapper">
-                    <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80" alt="Texturas Orgânicas">
+                    <img src="public/fotolivro corplanta (corpo).jpg" alt="Fotolivro Corplanta - Corpo">
                 </div>
                 <div class="art-info">
-                    <h3 class="art-title">Texturas Orgânicas & Macro</h3>
-                    <p class="art-meta">Fotografia Autoral • Luz & Composição Abstrata</p>
+                    <h3 class="art-title">Projeto Corplanta</h3>
+                    <p class="art-meta">Fotolivro</p>
                 </div>
             </div>
 
-            <!-- Projeto 2 -->
-            <div class="art-card" data-category="editorial" onclick="openModal('Curadoria & Fotolivro', 'Direção de Arte • Projeto Editorial (Unicamp)', 'Concepção visual, edição de sequência narrativa, tratamento de cor e diagramação para publicação impressa.', 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80')">
+            <!-- Site Nanotimize -->
+            <div class="art-card" data-category="digital" onclick="window.open('https://nanotimize.com.br/', '_blank', 'noopener,noreferrer')">
                 <div class="art-image-wrapper">
-                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80" alt="Curadoria e Fotolivro">
+                    <div class="site-preview">
+                        <strong>Nanotimize</strong>
+                        <span>UI &amp; Web Design</span>
+                    </div>
                 </div>
                 <div class="art-info">
-                    <h3 class="art-title">Curadoria & Fotolivro</h3>
-                    <p class="art-meta">Direção de Arte • Acervo & Pós-Produção</p>
+                    <h3 class="art-title">Nanotimize</h3>
+                    <p class="art-meta">Design de Site • nanotimize.com.br</p>
                 </div>
             </div>
 
-            <!-- Projeto 3 -->
-            <div class="art-card" data-category="digital" onclick="openModal('Interfaces & Identidade Digital', 'UI Design (Figma) & IA Generativa', 'Prototipação de interfaces web, ativos visuais institucionais e campanhas B2B alinhadas a compliance regulatório.', 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80')">
+            <!-- Site Progenos -->
+            <div class="art-card" data-category="digital" onclick="window.open('https://progenos.com.br/', '_blank', 'noopener,noreferrer')">
                 <div class="art-image-wrapper">
-                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80" alt="UI Design e Branding">
+                    <div class="site-preview">
+                        <strong>Progenos</strong>
+                        <span>UI &amp; Web Design</span>
+                    </div>
                 </div>
                 <div class="art-info">
-                    <h3 class="art-title">Interfaces & Identidade Digital</h3>
-                    <p class="art-meta">UI Design (Figma) • Comunicação P&D</p>
+                    <h3 class="art-title">Progenos</h3>
+                    <p class="art-meta">Design de Site • progenos.com.br</p>
+                </div>
+            </div>
+
+            <!-- Dada Play -->
+            <div class="art-card" data-category="digital editorial" onclick="openVideoModal()">
+                <div class="art-image-wrapper">
+                    <video src="public/dadaplay.mp4" muted loop preload="metadata"></video>
+                </div>
+                <div class="art-info">
+                    <h3 class="art-title">Dada Play!</h3>
+                    <p class="art-meta">Videoclipe Dadaísta • Projeto Audiovisual</p>
                 </div>
             </div>
         </div>
@@ -628,7 +733,14 @@
                 <h2 id="modalTitle" style="margin-bottom: 0.5rem;"></h2>
                 <p id="modalMeta" style="color: var(--accent-color); font-size: 0.9rem; margin-bottom: 1.5rem;"></p>
                 <p id="modalDesc" style="color: var(--muted-color);"></p>
+                <div id="modalProjectText" class="modal-project-text" style="display: none;"></div>
+                <div id="modalNavigation" class="modal-navigation">
+                    <button type="button" id="modalPrev" aria-label="Imagem anterior">&larr;</button>
+                    <span id="modalCounter" class="modal-counter"></span>
+                    <button type="button" id="modalNext" aria-label="Próxima imagem">&rarr;</button>
+                </div>
             </div>
+            <video id="modalVideo" controls style="display: none;"></video>
         </div>
     </div>
 
@@ -645,7 +757,8 @@
                 const filter = button.getAttribute('data-filter');
 
                 artCards.forEach(card => {
-                    if (filter === 'todos' || card.getAttribute('data-category') === filter) {
+                    const categories = card.getAttribute('data-category').split(' ');
+                    if (filter === 'todos' || categories.includes(filter)) {
                         card.style.display = 'block';
                     } else {
                         card.style.display = 'none';
@@ -656,21 +769,82 @@
 
         // Controle do Modal (Lightbox)
         const modal = document.getElementById('artModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalContent = modal.querySelector('.modal-content');
+        const modalVideo = document.getElementById('modalVideo');
+        const modalProjectText = document.getElementById('modalProjectText');
+        const modalNavigation = document.getElementById('modalNavigation');
+        const modalCounter = document.getElementById('modalCounter');
+        let modalImages = [];
+        let modalIndex = 0;
 
-        function openModal(title, meta, desc, imgSrc) {
+        function showModalImage(index) {
+            if (!modalImages.length) return;
+            modalIndex = (index + modalImages.length) % modalImages.length;
+            modalImg.src = modalImages[modalIndex];
+            modalCounter.textContent = `${modalIndex + 1} / ${modalImages.length}`;
+        }
+
+        function openModal(title, meta, desc, images) {
+            modalContent.classList.remove('video-modal');
+            modalImg.style.display = 'block';
+            modalVideo.style.display = 'none';
+            modalVideo.pause();
+            modalProjectText.style.display = 'none';
             document.getElementById('modalTitle').textContent = title;
             document.getElementById('modalMeta').textContent = meta;
             document.getElementById('modalDesc').textContent = desc;
-            document.getElementById('modalImg').src = imgSrc;
+            modalImages = Array.isArray(images) ? images : [images];
+            modalNavigation.style.display = modalImages.length > 1 ? 'flex' : 'none';
+            showModalImage(0);
+            modal.style.display = 'flex';
+        }
+
+        function openVideoModal() {
+            modalContent.classList.add('video-modal');
+            modalImg.style.display = 'none';
+            modalNavigation.style.display = 'none';
+            modalProjectText.style.display = 'block';
+            document.getElementById('modalTitle').textContent = 'Dada Play!';
+            document.getElementById('modalMeta').textContent = 'Videoclipe Dadaísta • Projeto Audiovisual';
+            document.getElementById('modalDesc').textContent = 'Produza um videoclipe dadaísta.';
+            modalProjectText.innerHTML = `
+                <h3>Objetivos gerais</h3>
+                <p>Este jogo foi criado com o intuito de produzir um trabalho audiovisual para a matéria de Trilhas Sonoras II (MU232) da Universidade Estadual de Campinas, inicialmente, através da exploração de fluxos criativos espontâneos individuais para, finalmente, a junção desses ímpetos como um retalho coletivo.</p>
+                <h3>Papéis de(s) jogadore(s)</h3>
+                <p>O Dada Play pode ser jogado por um número indefinido de jogadore(s). Eles assumem simultaneamente os papéis de produtore e editore.</p>
+                <p>O Produtore fabricará materiais audiovisuais: fotografias, gravações de vídeo, composições musicais, efeitos sonoros, performances, edição e colagem de imagens e vídeos de arquivo, além da edição de músicas e efeitos sonoros de arquivo.</p>
+                <p>O Editore organiza todos os materiais produzidos em uma linearidade definida de maneira aleatória, deixando a tomada de decisões à mercê da probabilidade.</p>
+                <h3>Instruções de jogo</h3>
+                <p>Os materiais serão construídos a partir do recebimento de uma palavra-conceito trazida aleatoriamente por um terceiro não participante do jogo. Fica a critério dos produtoris utilizarem ou não essa palavra.</p>
+                <p>A edição será feita em conjunto por todos os jogadores, com a divisão do tempo da coletânea pelo número de participantes.</p>
+                <h3>Produção</h3>
+                <p>A produção surge do fluxo criativo individual de cada jogadore. Os materiais podem ter relação idiomática ou não com a palavra-conceito, podendo evocar ideias completamente divergentes dela. A quantidade de produtos audiovisuais é ilimitada e cada participante decide como elaborar os materiais de maneira respeitosa ao próprio ímpeto criativo.</p>
+                <h3>Edição final</h3>
+                <p>Para respeitar a índole dadaísta sugerida pelo jogo, a edição final é realizada sem interferência estética ou subjetiva dos jogadores. Recortes, sobreposições e demais processos editoriais são definidos de maneira aleatória. Es jogadores podem decidir como formular essa probabilidade antes ou durante a edição.</p>
+                <p>Os processos de edição final devem ser autorais. Não há sugestões neste guia para evitar interferência absoluta em sua jogatina; sugestões poderiam se tornar regras.</p>
+                <h3>Resultados</h3>
+                <p>:)</p>
+                <h3>Autorias</h3>
+                <p>Giulia Soares Martins<br>Gustavo Lengruber<br>Jonas Augusto Zago Ribeiro<br>Muna Scheuermann Passini</p>
+            `;
+            modalVideo.src = 'public/dadaplay.mp4';
+            modalVideo.style.display = 'block';
             modal.style.display = 'flex';
         }
 
         function closeModal() {
+            modalVideo.pause();
             modal.style.display = 'none';
         }
 
+        document.getElementById('modalPrev').addEventListener('click', () => showModalImage(modalIndex - 1));
+        document.getElementById('modalNext').addEventListener('click', () => showModalImage(modalIndex + 1));
+
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeModal();
+            if (modal.style.display === 'flex' && e.key === 'ArrowLeft') showModalImage(modalIndex - 1);
+            if (modal.style.display === 'flex' && e.key === 'ArrowRight') showModalImage(modalIndex + 1);
         });
     </script>
 </body>
