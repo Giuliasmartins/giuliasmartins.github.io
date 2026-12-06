@@ -84,6 +84,7 @@
             padding: 50px 5%;
             max-width: 1140px;
             margin: 0 auto;
+            scroll-margin-top: 90px;
         }
 
         .section-title {
@@ -124,6 +125,10 @@
             color: var(--muted-color);
             max-width: 720px;
             margin: 0 auto 2rem;
+        }
+
+        .hero-cta {
+            margin-top: 0.5rem;
         }
 
         /* Filtros da Galeria */
@@ -246,6 +251,22 @@
         .art-meta {
             font-size: 0.85rem;
             color: var(--muted-color);
+        }
+
+        .art-social-link {
+            display: inline-block;
+            margin-top: 0.7rem;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--accent-color);
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .art-social-link:hover {
+            border-bottom-color: var(--accent-color);
         }
 
         /* Sobre / Resumo Profissional */
@@ -717,6 +738,7 @@
         <span class="hero-kicker">Marketing Estratégico • Fotografia Autoral • Direção de Arte</span>
         <h1>Comunicação pensada no detalhe e na forma</h1>
         <p>Unindo comunicação B2B, design de interfaces e pesquisa visual em fotografia, audiovisual e fotolivros.</p>
+        <a href="#contato" class="btn-contact hero-cta">Entrar em contato</a>
     </section>
 
     <section id="sobre" class="about">
@@ -798,14 +820,17 @@
         </div>
 
         <div class="gallery">
-            <!-- Projeto Corplanta -->
-            <div class="art-card" data-category="fotografia editorial" onclick="openModal('Projeto Corplanta', 'Fotografia Autoral • Direção de Arte • Projeto Editorial', 'Fotolivro Corplanta', ['public/fotolivro-corplanta-corpo.jpg', 'public/fotolivro-corplanta-planta.jpg', 'public/natureba-01.jpg', 'public/natureba-02.jpg', 'public/natureba-03.jpg', 'public/natureba-04.jpg', 'public/natureba-05.jpg', 'public/natureba-06.jpg', 'public/natureba-07.jpg', 'public/natureba-08.jpg', 'public/natureba-09.jpg', 'public/partes-corpo-01.jpg', 'public/partes-corpo-02.jpg', 'public/partes-corpo-03.jpg', 'public/partes-corpo-04.jpg', 'public/partes-corpo-05.jpg', 'public/partes-corpo-06.jpg', 'public/partes-corpo-07.jpg', 'public/partes-corpo-08.jpg', 'public/partes-corpo-09.jpg', 'public/partes-corpo-10.jpg'])">
+            <!-- Site Progenos -->
+            <div class="art-card" data-category="digital" onclick="openProgenosModal()">
                 <div class="art-image-wrapper">
-                    <img src="public/fotolivro-corplanta-corpo.jpg" alt="Fotolivro Corplanta - Corpo">
+                    <div class="site-shot">
+                        <img class="site-shot-desktop" src="public/website-progenos.png" alt="Site Progenos — versão desktop">
+                        <img class="site-shot-mobile" src="public/website-progenos-mobile.png" alt="Site Progenos — versão mobile">
+                    </div>
                 </div>
                 <div class="art-info">
-                    <h3 class="art-title">Projeto Corplanta</h3>
-                    <p class="art-meta">Fotolivro</p>
+                    <h3 class="art-title">Progenos</h3>
+                    <p class="art-meta">Design de Site • progenos.com.br</p>
                 </div>
             </div>
 
@@ -823,24 +848,48 @@
                 </div>
             </div>
 
-            <!-- Site Progenos -->
-            <div class="art-card" data-category="digital" onclick="openProgenosModal()">
+            <!-- Progenos no Instagram -->
+            <div class="art-card" data-category="digital" onclick="openProgenosInstagramModal()">
                 <div class="art-image-wrapper">
-                    <div class="site-shot">
-                        <img class="site-shot-desktop" src="public/website-progenos.png" alt="Site Progenos — versão desktop">
-                        <img class="site-shot-mobile" src="public/website-progenos-mobile.png" alt="Site Progenos — versão mobile">
-                    </div>
+                    <img src="public/progenos-instagram.jpg" alt="Progenos no Instagram">
                 </div>
                 <div class="art-info">
-                    <h3 class="art-title">Progenos</h3>
-                    <p class="art-meta">Design de Site • progenos.com.br</p>
+                    <h3 class="art-title">Progenos no Instagram</h3>
+                    <p class="art-meta">Social Media • Instagram</p>
+                    <a class="art-social-link" href="https://www.instagram.com/progenos.br/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Instagram ↗</a>
+                </div>
+            </div>
+
+            <!-- Corplanta -->
+            <div class="art-card" data-category="fotografia editorial" onclick="openModal('Corplanta', 'Fotografia Autoral • Direção de Arte • Projeto Editorial', 'Fotolivro Corplanta', ['public/fotolivro-corplanta-corpo.jpg', 'public/fotolivro-corplanta-planta.jpg', 'public/natureba-01.jpg', 'public/natureba-02.jpg', 'public/natureba-03.jpg', 'public/natureba-04.jpg', 'public/natureba-05.jpg', 'public/natureba-06.jpg', 'public/natureba-07.jpg', 'public/natureba-08.jpg', 'public/natureba-09.jpg', 'public/partes-corpo-01.jpg', 'public/partes-corpo-02.jpg', 'public/partes-corpo-03.jpg', 'public/partes-corpo-04.jpg', 'public/partes-corpo-05.jpg', 'public/partes-corpo-06.jpg', 'public/partes-corpo-07.jpg', 'public/partes-corpo-08.jpg', 'public/partes-corpo-09.jpg', 'public/partes-corpo-10.jpg'])">
+                <div class="art-image-wrapper">
+                    <img src="public/fotolivro-corplanta-corpo.jpg" alt="Fotolivro Corplanta - Corpo">
+                </div>
+                <div class="art-info">
+                    <h3 class="art-title">Corplanta</h3>
+                    <p class="art-meta">Fotolivro</p>
+                </div>
+            </div>
+
+            <!-- Estampas Aquareláveis -->
+            <div class="art-card" data-category="editorial" onclick="openEstampasModal()">
+                <div class="art-image-wrapper">
+                    <img src="public/estampa/estampa-aguaviva-01.jpg" alt="Estampas Aquareláveis — padrão em aquarela">
+                </div>
+                <div class="art-info">
+                    <h3 class="art-title">Estampas Aquareláveis</h3>
+                    <p class="art-meta">Estamparia • Padrões em Aquarela</p>
+                    <a class="art-social-link" href="https://www.instagram.com/giuliasensitiva/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Instagram ↗</a>
                 </div>
             </div>
 
             <!-- Dada Play -->
-            <div class="art-card" data-category="digital editorial" onclick="openVideoModal()">
+            <div class="art-card" data-category="editorial" onclick="openVideoModal()">
                 <div class="art-image-wrapper">
-                    <video src="public/dadaplay.mp4" muted loop preload="metadata"></video>
+                    <video muted loop preload="metadata" playsinline>
+                        <source src="public/dadaplay.webm" type="video/webm">
+                        <source src="public/dadaplay.mp4" type="video/mp4">
+                    </video>
                 </div>
                 <div class="art-info">
                     <h3 class="art-title">Dada Play!</h3>
@@ -1003,7 +1052,7 @@
             resetZoom();
         }
 
-        function openModal(title, meta, desc, images, link) {
+        function openModal(title, meta, desc, images, link, linkLabel) {
             modalContent.classList.remove('video-modal');
             modalImageArea.style.display = 'block';
             modalImg.style.display = 'block';
@@ -1013,6 +1062,7 @@
             const siteLink = document.getElementById('modalSiteLink');
             if (link) {
                 siteLink.href = link;
+                siteLink.textContent = linkLabel || 'Visitar site ↗';
                 siteLink.style.display = 'inline-block';
             } else {
                 siteLink.style.display = 'none';
@@ -1049,6 +1099,52 @@
             );
         }
 
+        function openProgenosInstagramModal() {
+            openModal(
+                'Progenos no Instagram',
+                'Social Media • Instagram',
+                'Divulgação do Progenos no Instagram, com conteúdo sobre o sistema inteligente de análise sanguínea.',
+                ['public/progenos-instagram.jpg'],
+                'https://www.instagram.com/progenos.br/',
+                'Ver no Instagram ↗'
+            );
+        }
+
+        const estampasImages = [
+            'public/estampa/estampa-aguaviva-01.jpg', 'public/estampa/estampa-aguaviva-02.jpg', 'public/estampa/estampa-aguaviva-03.jpg', 'public/estampa/estampa-aguaviva-04.jpg', 'public/estampa/estampa-aguaviva-05.jpg', 'public/estampa/estampa-aguaviva-06.jpg',
+            'public/estampa/estampa-aguaviva-07.jpg', 'public/estampa/estampa-bezouro-01.jpg', 'public/estampa/estampa-bezouro-02.jpg', 'public/estampa/estampa-bezouro-03.jpg', 'public/estampa/estampa-bezouro-04.jpg', 'public/estampa/estampa-bezouro-05.jpg',
+            'public/estampa/estampa-bezouro-06.jpg', 'public/estampa/estampa-bezouro-07.jpg', 'public/estampa/estampa-bezouro-08.jpg', 'public/estampa/estampa-bezouro-09.jpg', 'public/estampa/estampa-bezouro-10.jpg', 'public/estampa/estampa-boca-01.jpg',
+            'public/estampa/estampa-borboleta-01.jpg', 'public/estampa/estampa-borboleta-02.jpg', 'public/estampa/estampa-borboleta-03.jpg', 'public/estampa/estampa-borboleta-04.jpg', 'public/estampa/estampa-borboleta-05.jpg', 'public/estampa/estampa-borboleta-06.jpg',
+            'public/estampa/estampa-borboleta-07.jpg', 'public/estampa/estampa-borboleta-08.jpg', 'public/estampa/estampa-borboleta-09.jpg', 'public/estampa/estampa-borboleta-10.jpg', 'public/estampa/estampa-borboleta-11.jpg', 'public/estampa/estampa-borboleta-12.jpg',
+            'public/estampa/estampa-borboleta-13.jpg', 'public/estampa/estampa-borboleta-14.jpg', 'public/estampa/estampa-borboleta-15.jpg', 'public/estampa/estampa-caranguejo-01.jpg', 'public/estampa/estampa-caranguejo-02.jpg', 'public/estampa/estampa-casulo-01.jpg',
+            'public/estampa/estampa-casulo-02.jpg', 'public/estampa/estampa-casulo-03.jpg', 'public/estampa/estampa-casulo-04.jpg', 'public/estampa/estampa-estrela-01.jpg', 'public/estampa/estampa-estrela-02.jpg', 'public/estampa/estampa-estrela-03.jpg',
+            'public/estampa/estampa-estrela-04.jpg', 'public/estampa/estampa-estrela-05.jpg', 'public/estampa/estampa-flor-01.jpg', 'public/estampa/estampa-flor-02.jpg', 'public/estampa/estampa-flor-03.jpg', 'public/estampa/estampa-flor-04.jpg',
+            'public/estampa/estampa-flor-05.jpg', 'public/estampa/estampa-flor-06.jpg', 'public/estampa/estampa-flor-07.jpg', 'public/estampa/estampa-joaninha-01.jpg', 'public/estampa/estampa-joaninha-02.jpg', 'public/estampa/estampa-joaninha-03.jpg',
+            'public/estampa/estampa-joaninha-04.jpg', 'public/estampa/estampa-joaninha-05.jpg', 'public/estampa/estampa-joaninha-06.jpg', 'public/estampa/estampa-lagarta-01.jpg', 'public/estampa/estampa-lagarta-02.jpg', 'public/estampa/estampa-lagarta-03.jpg',
+            'public/estampa/estampa-lagarta-04.jpg', 'public/estampa/estampa-louvadeus-01.jpg', 'public/estampa/estampa-louvadeus-02.jpg', 'public/estampa/estampa-louvadeus-03.jpg', 'public/estampa/estampa-louvadeus-04.jpg', 'public/estampa/estampa-louvadeus-05.jpg',
+            'public/estampa/estampa-louvadeus-06.jpg', 'public/estampa/estampa-louvadeus-07.jpg', 'public/estampa/estampa-louvadeus-08.jpg', 'public/estampa/estampa-louvadeus-09.jpg', 'public/estampa/estampa-mariposa-01.jpg', 'public/estampa/estampa-mariposa-02.jpg',
+            'public/estampa/estampa-mariposa-03.jpg', 'public/estampa/estampa-mariposa-04.jpg', 'public/estampa/estampa-mariposa-05.jpg', 'public/estampa/estampa-mariposa-06.jpg', 'public/estampa/estampa-mariposa-07.jpg', 'public/estampa/estampa-mariposa-08.jpg',
+            'public/estampa/estampa-mariposa-09.jpg', 'public/estampa/estampa-mariposa-10.jpg', 'public/estampa/estampa-mariposa-11.jpg', 'public/estampa/estampa-mariposa-12.jpg', 'public/estampa/estampa-olho-01.jpg', 'public/estampa/estampa-olho-02.jpg',
+            'public/estampa/estampa-olho-03.jpg', 'public/estampa/estampa-orquidea-01.jpg', 'public/estampa/estampa-orquidea-02.jpg', 'public/estampa/estampa-orquidea-03.jpg', 'public/estampa/estampa-orquidea-04.jpg', 'public/estampa/estampa-orquidea-05.jpg',
+            'public/estampa/estampa-penas-01.jpg', 'public/estampa/estampa-penas-02.jpg', 'public/estampa/estampa-portal-01.jpg', 'public/estampa/estampa-portal-02.jpg', 'public/estampa/estampa-portal-03.jpg', 'public/estampa/estampa-portal-04.jpg',
+            'public/estampa/estampa-portal-05.jpg', 'public/estampa/estampa-portal-06.jpg', 'public/estampa/estampa-portal-07.jpg', 'public/estampa/estampa-portal-08.jpg', 'public/estampa/estampa-portal-09.jpg', 'public/estampa/estampa-portal-10.jpg',
+            'public/estampa/estampa-portal-11.jpg', 'public/estampa/estampa-portal-12.jpg', 'public/estampa/estampa-portal-13.jpg', 'public/estampa/estampa-sapo-01.jpg', 'public/estampa/estampa-sapo-02.jpg', 'public/estampa/estampa-sapo-03.jpg',
+            'public/estampa/estampa-sapo-04.jpg', 'public/estampa/estampa-sapo-05.jpg', 'public/estampa/estampa-sapo-06.jpg', 'public/estampa/estampa-sapo-07.jpg', 'public/estampa/estampa-sapo-08.jpg', 'public/estampa/estampa-sapo-09.jpg',
+            'public/estampa/estampa-sapo-10.jpg', 'public/estampa/estampa-sapo-11.jpg', 'public/estampa/estampa-sapo-12.jpg', 'public/estampa/estampa-sapo-13.jpg', 'public/estampa/estampa-sapo-14.jpg', 'public/estampa/estampa-tartaruga-01.jpg',
+            'public/estampa/estampa-tartaruga-02.jpg',
+        ];
+
+        function openEstampasModal() {
+            openModal(
+                'Estampas Aquareláveis',
+                'Estamparia • Padrões em Aquarela',
+                'Coleção de estampas autorais em aquarela, com padrões inspirados em formas naturais, fauna e flora.',
+                estampasImages,
+                'https://www.instagram.com/giuliasensitiva/',
+                'Ver no Instagram ↗'
+            );
+        }
+
         function openVideoModal() {
             modalContent.classList.add('video-modal');
             modalImageArea.style.display = 'none';
@@ -1080,7 +1176,9 @@
                 <h3>Autorias</h3>
                 <p>Giulia Soares Martins<br>Gustavo Lengruber<br>Jonas Augusto Zago Ribeiro<br>Muna Scheuermann Passini</p>
             `;
-            modalVideo.src = 'public/dadaplay.mp4';
+            modalVideo.removeAttribute('src');
+            modalVideo.innerHTML = '<source src="public/dadaplay.webm" type="video/webm"><source src="public/dadaplay.mp4" type="video/mp4">';
+            modalVideo.load();
             modalVideo.style.display = 'block';
             modal.style.display = 'flex';
         }
