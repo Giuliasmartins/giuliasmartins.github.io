@@ -81,7 +81,7 @@
 
         /* Seções Gerais */
         section {
-            padding: 5rem 5%;
+            padding: 50px 5%;
             max-width: 1140px;
             margin: 0 auto;
         }
@@ -193,31 +193,42 @@
             object-fit: cover;
         }
 
-        .site-preview {
+        .site-shot {
+            position: relative;
             width: 100%;
             height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #1c1c1c 0%, #8c5a3c 100%);
-            color: #fff;
-            text-align: center;
-            padding: 2rem;
+            background: linear-gradient(140deg, #f3f1ea 0%, #e4e1d6 100%);
+            overflow: hidden;
         }
 
-        .site-preview strong {
-            font-family: 'Georgia', serif;
-            font-size: 1.8rem;
-            font-weight: normal;
+        .art-image-wrapper .site-shot-desktop {
+            position: absolute;
+            top: 1.4rem;
+            left: 1.4rem;
+            width: calc(100% - 2.8rem);
+            height: auto;
+            display: block;
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            border-radius: 6px;
+            background: #fff;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+            transition: transform 0.4s ease;
         }
 
-        .site-preview span {
-            margin-top: 0.8rem;
-            font-size: 0.78rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
+        .art-image-wrapper .site-shot-mobile {
+            position: absolute;
+            right: 1rem;
+            bottom: 0.5rem;
+            width: 32%;
+            height: auto;
+            display: block;
+            border: 4px solid #fff;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+            transition: transform 0.4s ease;
         }
+
 
         .art-card:hover .art-image-wrapper img {
             transform: scale(1.04);
@@ -461,11 +472,108 @@
             position: relative;
         }
 
-        .modal-content img {
-            width: 100%;
+        .modal-image-area {
+            position: relative;
             height: 500px;
-            object-fit: contain;
+            overflow: hidden;
             background-color: #eae8e1;
+            touch-action: none;
+            cursor: zoom-in;
+            user-select: none;
+        }
+
+        .modal-image-area.is-zoomed {
+            cursor: grab;
+        }
+
+        .modal-image-area.is-dragging {
+            cursor: grabbing;
+        }
+
+        #modalImg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform-origin: 0 0;
+            user-select: none;
+            -webkit-user-drag: none;
+            will-change: transform;
+        }
+
+        .zoom-controls {
+            position: absolute;
+            left: 1rem;
+            bottom: 1rem;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem;
+            background: rgba(250, 249, 246, 0.92);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 999px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(4px);
+        }
+
+        .zoom-controls button {
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            color: var(--text-color);
+            font-size: 1rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, opacity 0.2s;
+        }
+
+        .zoom-controls button:hover:not(:disabled) {
+            background: var(--tag-bg);
+            border-color: var(--text-color);
+        }
+
+        .zoom-controls button:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+
+        .zoom-level {
+            min-width: 46px;
+            text-align: center;
+            font-size: 0.72rem;
+            letter-spacing: 0.5px;
+            color: var(--muted-color);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .zoom-hint {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            z-index: 2;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(28, 28, 28, 0.72);
+            color: #fff;
+            font-size: 0.72rem;
+            letter-spacing: 0.3px;
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        .zoom-hint.is-hidden {
+            opacity: 0;
+        }
+
+        .modal-content.video-modal .modal-image-area {
+            display: none;
         }
 
         .modal-content.video-modal {
@@ -512,7 +620,17 @@
             position: absolute;
             top: 1rem;
             right: 1.5rem;
-            font-size: 2rem;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(250, 249, 246, 0.92);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+            font-size: 1.8rem;
+            line-height: 1;
             cursor: pointer;
             color: var(--text-color);
         }
@@ -540,12 +658,32 @@
             font-size: 0.85rem;
         }
 
+        .modal-site-link {
+            display: inline-block;
+            align-self: flex-start;
+            margin-top: 1.5rem;
+            padding: 0.8rem 1.6rem;
+            background: var(--text-color);
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            border: 1px solid var(--text-color);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .modal-site-link:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
         /* Responsividade */
         @media (max-width: 820px) {
             .about, .modal-content {
                 grid-template-columns: 1fr;
             }
-            .modal-content img {
+            .modal-image-area {
                 height: 300px;
             }
             .hero h1 {
@@ -672,11 +810,11 @@
             </div>
 
             <!-- Site Nanotimize -->
-            <div class="art-card" data-category="digital" onclick="window.open('https://nanotimize.com.br/', '_blank', 'noopener,noreferrer')">
+            <div class="art-card" data-category="digital" onclick="openNanotimizeModal()">
                 <div class="art-image-wrapper">
-                    <div class="site-preview">
-                        <strong>Nanotimize</strong>
-                        <span>UI &amp; Web Design</span>
+                    <div class="site-shot">
+                        <img class="site-shot-desktop" src="public/website-nanotimize.png" alt="Site Nanotimize — versão desktop">
+                        <img class="site-shot-mobile" src="public/website-nanotimize-mobile.png" alt="Site Nanotimize — versão mobile">
                     </div>
                 </div>
                 <div class="art-info">
@@ -686,11 +824,11 @@
             </div>
 
             <!-- Site Progenos -->
-            <div class="art-card" data-category="digital" onclick="window.open('https://progenos.com.br/', '_blank', 'noopener,noreferrer')">
+            <div class="art-card" data-category="digital" onclick="openProgenosModal()">
                 <div class="art-image-wrapper">
-                    <div class="site-preview">
-                        <strong>Progenos</strong>
-                        <span>UI &amp; Web Design</span>
+                    <div class="site-shot">
+                        <img class="site-shot-desktop" src="public/website-progenos.png" alt="Site Progenos — versão desktop">
+                        <img class="site-shot-mobile" src="public/website-progenos-mobile.png" alt="Site Progenos — versão mobile">
                     </div>
                 </div>
                 <div class="art-info">
@@ -728,12 +866,22 @@
     <div id="artModal" class="modal" onclick="closeModal(event)">
         <div class="modal-content" onclick="event.stopPropagation()">
             <span class="close-modal" onclick="closeModal()">&times;</span>
-            <img id="modalImg" src="" alt="Projeto ampliado">
+            <div class="modal-image-area" id="modalImageArea">
+                <img id="modalImg" src="" alt="Projeto ampliado">
+                <span class="zoom-hint" id="zoomHint">Use a roda, os botões ou a pinça para ampliar</span>
+                <div class="zoom-controls">
+                    <button type="button" id="zoomOut" aria-label="Diminuir zoom">&minus;</button>
+                    <span id="zoomLevel" class="zoom-level" aria-live="polite">100%</span>
+                    <button type="button" id="zoomIn" aria-label="Aumentar zoom">+</button>
+                    <button type="button" id="zoomReset" aria-label="Restaurar zoom">&#8634;</button>
+                </div>
+            </div>
             <div class="modal-details">
                 <h2 id="modalTitle" style="margin-bottom: 0.5rem;"></h2>
                 <p id="modalMeta" style="color: var(--accent-color); font-size: 0.9rem; margin-bottom: 1.5rem;"></p>
                 <p id="modalDesc" style="color: var(--muted-color);"></p>
                 <div id="modalProjectText" class="modal-project-text" style="display: none;"></div>
+                <a id="modalSiteLink" class="modal-site-link" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">Visitar site &nearr;</a>
                 <div id="modalNavigation" class="modal-navigation">
                     <button type="button" id="modalPrev" aria-label="Imagem anterior">&larr;</button>
                     <span id="modalCounter" class="modal-counter"></span>
@@ -775,22 +923,101 @@
         const modalProjectText = document.getElementById('modalProjectText');
         const modalNavigation = document.getElementById('modalNavigation');
         const modalCounter = document.getElementById('modalCounter');
+        const modalImageArea = document.getElementById('modalImageArea');
+        const zoomInBtn = document.getElementById('zoomIn');
+        const zoomOutBtn = document.getElementById('zoomOut');
+        const zoomResetBtn = document.getElementById('zoomReset');
+        const zoomLevel = document.getElementById('zoomLevel');
+        const zoomHint = document.getElementById('zoomHint');
+        const MIN_ZOOM = 1;
+        const MAX_ZOOM = 4;
+        const ZOOM_STEP = 0.5;
+        let zoomScale = 1;
+        let zoomX = 0;
+        let zoomY = 0;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let dragOriginX = 0;
+        let dragOriginY = 0;
+        let pinchStartDistance = 0;
+        let pinchStartScale = 1;
+        let pinchStartX = 0;
+        let pinchStartY = 0;
+        let pinchMidX = 0;
+        let pinchMidY = 0;
+        const activePointers = new Map();
         let modalImages = [];
         let modalIndex = 0;
+
+        function clampZoomPan() {
+            const maxX = modalImageArea.clientWidth * (zoomScale - 1);
+            const maxY = modalImageArea.clientHeight * (zoomScale - 1);
+            zoomX = Math.min(0, Math.max(-maxX, zoomX));
+            zoomY = Math.min(0, Math.max(-maxY, zoomY));
+        }
+
+        function applyZoom() {
+            clampZoomPan();
+            modalImg.style.transform = `translate(${zoomX}px, ${zoomY}px) scale(${zoomScale})`;
+            zoomLevel.textContent = `${Math.round(zoomScale * 100)}%`;
+            zoomInBtn.disabled = zoomScale >= MAX_ZOOM - 0.001;
+            zoomOutBtn.disabled = zoomScale <= MIN_ZOOM + 0.001;
+            modalImageArea.classList.toggle('is-zoomed', zoomScale > 1.001);
+            if (zoomScale > 1.001) zoomHint.classList.add('is-hidden');
+        }
+
+        function resetZoom() {
+            zoomScale = 1;
+            zoomX = 0;
+            zoomY = 0;
+            isDragging = false;
+            activePointers.clear();
+            modalImageArea.classList.remove('is-dragging');
+            applyZoom();
+        }
+
+        function zoomAt(clientX, clientY, nextScale) {
+            const rect = modalImageArea.getBoundingClientRect();
+            const px = Math.min(rect.width, Math.max(0, clientX - rect.left));
+            const py = Math.min(rect.height, Math.max(0, clientY - rect.top));
+            const clamped = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, nextScale));
+            if (Math.abs(clamped - zoomScale) < 0.001) return;
+            const ratio = clamped / zoomScale;
+            zoomX = px - (px - zoomX) * ratio;
+            zoomY = py - (py - zoomY) * ratio;
+            zoomScale = clamped;
+            applyZoom();
+        }
+
+        function zoomAtCenter(delta) {
+            const rect = modalImageArea.getBoundingClientRect();
+            zoomAt(rect.left + rect.width / 2, rect.top + rect.height / 2, zoomScale + delta);
+        }
 
         function showModalImage(index) {
             if (!modalImages.length) return;
             modalIndex = (index + modalImages.length) % modalImages.length;
             modalImg.src = modalImages[modalIndex];
             modalCounter.textContent = `${modalIndex + 1} / ${modalImages.length}`;
+            resetZoom();
         }
 
-        function openModal(title, meta, desc, images) {
+        function openModal(title, meta, desc, images, link) {
             modalContent.classList.remove('video-modal');
+            modalImageArea.style.display = 'block';
             modalImg.style.display = 'block';
             modalVideo.style.display = 'none';
             modalVideo.pause();
             modalProjectText.style.display = 'none';
+            const siteLink = document.getElementById('modalSiteLink');
+            if (link) {
+                siteLink.href = link;
+                siteLink.style.display = 'inline-block';
+            } else {
+                siteLink.style.display = 'none';
+                siteLink.removeAttribute('href');
+            }
             document.getElementById('modalTitle').textContent = title;
             document.getElementById('modalMeta').textContent = meta;
             document.getElementById('modalDesc').textContent = desc;
@@ -798,13 +1025,38 @@
             modalNavigation.style.display = modalImages.length > 1 ? 'flex' : 'none';
             showModalImage(0);
             modal.style.display = 'flex';
+            resetZoom();
+            zoomHint.classList.remove('is-hidden');
+        }
+
+        function openNanotimizeModal() {
+            openModal(
+                'Nanotimize',
+                'UI & Web Design • nanotimize.com.br',
+                'Website institucional para empresa de Pesquisa e Desenvolvimento (P&D), com posicionamento técnico, arquitetura de informação e design responsivo para desktop e mobile.',
+                ['public/website-nanotimize.png', 'public/website-nanotimize-mobile.png'],
+                'https://nanotimize.com.br/'
+            );
+        }
+
+        function openProgenosModal() {
+            openModal(
+                'Progenos',
+                'UI & Web Design • progenos.com.br',
+                'Website do projeto Progenos, sistema inteligente de análise sanguínea. Direção visual, UI/UX e versões desktop e mobile.',
+                ['public/website-progenos.png', 'public/website-progenos-mobile.png'],
+                'https://progenos.com.br/'
+            );
         }
 
         function openVideoModal() {
             modalContent.classList.add('video-modal');
+            modalImageArea.style.display = 'none';
             modalImg.style.display = 'none';
             modalNavigation.style.display = 'none';
+            resetZoom();
             modalProjectText.style.display = 'block';
+            document.getElementById('modalSiteLink').style.display = 'none';
             document.getElementById('modalTitle').textContent = 'Dada Play!';
             document.getElementById('modalMeta').textContent = 'Videoclipe Dadaísta • Projeto Audiovisual';
             document.getElementById('modalDesc').textContent = 'Produza um videoclipe dadaísta.';
@@ -835,16 +1087,124 @@
 
         function closeModal() {
             modalVideo.pause();
+            resetZoom();
             modal.style.display = 'none';
         }
+
+        zoomInBtn.addEventListener('click', () => zoomAtCenter(ZOOM_STEP));
+        zoomOutBtn.addEventListener('click', () => zoomAtCenter(-ZOOM_STEP));
+        zoomResetBtn.addEventListener('click', resetZoom);
+
+        modalImageArea.addEventListener('wheel', (e) => {
+            if (modalImg.style.display === 'none') return;
+            e.preventDefault();
+            const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+            zoomAt(e.clientX, e.clientY, zoomScale * factor);
+        }, { passive: false });
+
+        modalImageArea.addEventListener('dblclick', (e) => {
+            if (modalImg.style.display === 'none') return;
+            if (e.target.closest('.zoom-controls')) return;
+            if (zoomScale > 1.01) {
+                resetZoom();
+            } else {
+                zoomAt(e.clientX, e.clientY, 2.5);
+            }
+        });
+
+        modalImageArea.addEventListener('pointerdown', (e) => {
+            if (modalImg.style.display === 'none') return;
+            if (e.target.closest('.zoom-controls')) return;
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            if (modalImageArea.setPointerCapture) {
+                try { modalImageArea.setPointerCapture(e.pointerId); } catch (err) {}
+            }
+            if (activePointers.size === 2) {
+                const pts = Array.from(activePointers.values());
+                pinchStartDistance = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+                pinchStartScale = zoomScale;
+                pinchStartX = zoomX;
+                pinchStartY = zoomY;
+                pinchMidX = (pts[0].x + pts[1].x) / 2;
+                pinchMidY = (pts[0].y + pts[1].y) / 2;
+                isDragging = false;
+                modalImageArea.classList.remove('is-dragging');
+            } else if (activePointers.size === 1 && zoomScale > 1.001) {
+                isDragging = true;
+                dragStartX = e.clientX;
+                dragStartY = e.clientY;
+                dragOriginX = zoomX;
+                dragOriginY = zoomY;
+                modalImageArea.classList.add('is-dragging');
+            }
+        });
+
+        modalImageArea.addEventListener('pointermove', (e) => {
+            if (!activePointers.has(e.pointerId)) return;
+            activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            if (activePointers.size === 2 && pinchStartDistance > 0) {
+                const pts = Array.from(activePointers.values());
+                const distance = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+                const rect = modalImageArea.getBoundingClientRect();
+                const px = pinchMidX - rect.left;
+                const py = pinchMidY - rect.top;
+                const nextScale = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, pinchStartScale * (distance / pinchStartDistance)));
+                const ratio = nextScale / pinchStartScale;
+                zoomScale = nextScale;
+                zoomX = px - (px - pinchStartX) * ratio;
+                zoomY = py - (py - pinchStartY) * ratio;
+                applyZoom();
+            } else if (isDragging) {
+                zoomX = dragOriginX + (e.clientX - dragStartX);
+                zoomY = dragOriginY + (e.clientY - dragStartY);
+                applyZoom();
+            }
+        });
+
+        function endModalPointer(e) {
+            activePointers.delete(e.pointerId);
+            if (activePointers.size < 2) pinchStartDistance = 0;
+            if (activePointers.size === 0) {
+                isDragging = false;
+                modalImageArea.classList.remove('is-dragging');
+            } else if (activePointers.size === 1 && zoomScale > 1.001) {
+                const p = Array.from(activePointers.values())[0];
+                isDragging = true;
+                dragStartX = p.x;
+                dragStartY = p.y;
+                dragOriginX = zoomX;
+                dragOriginY = zoomY;
+            }
+        }
+
+        modalImageArea.addEventListener('pointerup', endModalPointer);
+        modalImageArea.addEventListener('pointercancel', endModalPointer);
 
         document.getElementById('modalPrev').addEventListener('click', () => showModalImage(modalIndex - 1));
         document.getElementById('modalNext').addEventListener('click', () => showModalImage(modalIndex + 1));
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
-            if (modal.style.display === 'flex' && e.key === 'ArrowLeft') showModalImage(modalIndex - 1);
-            if (modal.style.display === 'flex' && e.key === 'ArrowRight') showModalImage(modalIndex + 1);
+            if (e.key === 'Escape') {
+                closeModal();
+                return;
+            }
+            if (modal.style.display !== 'flex' || modalImg.style.display === 'none') return;
+            if (e.key === 'ArrowLeft') showModalImage(modalIndex - 1);
+            if (e.key === 'ArrowRight') showModalImage(modalIndex + 1);
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            if (e.key === '+' || e.key === '=') {
+                e.preventDefault();
+                zoomAtCenter(ZOOM_STEP);
+            }
+            if (e.key === '-' || e.key === '_') {
+                e.preventDefault();
+                zoomAtCenter(-ZOOM_STEP);
+            }
+            if (e.key === '0') {
+                e.preventDefault();
+                resetZoom();
+            }
         });
     </script>
 </body>
